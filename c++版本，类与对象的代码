@@ -1,0 +1,45 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// 类的定义：把数据和操作数据的函数放在一起
+class Cat {
+public:  // 访问控制：public 成员在类外也能访问
+    string name;  // 数据成员：保存对象的名字
+    int age;      // 数据成员：保存对象的年龄
+
+    // 构造函数：创建对象时自动调用，用来初始化对象
+    Cat(string n, int a) {
+        name = n;
+        age = a;
+    }
+
+    // 成员函数：表示对象能做什么
+    void say() {
+        cout << name << "：喵" << endl;
+    }
+
+    // 成员函数：修改对象自己的数据
+    void birthday() {
+        age = age + 1;
+        cout << name << "过生日了，现在" << age << "岁" << endl;
+    }
+};
+
+int main() {
+    // 实例化：用类创建对象，自动调用构造函数
+    Cat cat1("团子", 1);
+    Cat cat2("煤球", 3);
+
+    // 通过对象调用成员函数
+    cat1.say();
+    cat2.say();
+
+    // 只改变 cat1 的年龄，cat2 不受影响，说明对象的数据彼此独立
+    cat1.birthday();
+
+    // 访问公有数据成员
+    cout << "团子" << cat1.age << "岁，煤球" << cat2.age << "岁" << endl;
+
+    return 0;
+}
