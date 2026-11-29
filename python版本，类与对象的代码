@@ -1,0 +1,30 @@
+# 类的定义：把属性和方法放在一起
+class Cat:
+    # 构造方法：创建对象时自动调用，self 表示当前对象
+    def __init__(self, name, age):
+        self.name = name  # 实例属性：每个对象自己的名字
+        self.age = age    # 实例属性：每个对象自己的年龄
+
+    # 实例方法：表示对象能做什么
+    def say(self):
+        print(f"{self.name}：喵")
+
+    # 实例方法：修改当前对象自己的属性
+    def birthday(self):
+        self.age = self.age + 1
+        print(f"{self.name}过生日了，现在{self.age}岁")
+
+
+# 实例化：用类创建对象，自动执行 __init__
+cat1 = Cat("团子", 1)
+cat2 = Cat("煤球", 3)
+
+# 通过对象调用方法
+cat1.say()
+cat2.say()
+
+# 只改变 cat1 的年龄，cat2 不受影响，说明对象的数据彼此独立
+cat1.birthday()
+
+# 访问对象的属性
+print(f"团子{cat1.age}岁，煤球{cat2.age}岁")
